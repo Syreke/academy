@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<main>
+
+      <!-- breadcrumb-area-start -->
+      	<div class="it-breadcrumb-area it-breadcrumb-bg" data-background="{% static 'assets/img/event/details-1.jpg' %}" style="background-image: url({% static 'assets/img/event/details-1.jpg' %});">
+
+         <div class="container">
+            <div class="row ">
+               <div class="col-md-12">
+                  <div class="it-breadcrumb-content z-index-3 text-center">
+                     <div class="it-breadcrumb-title-box"><br><br>
+                        <h3 class="it-breadcrumb-title">{{ course.title }}</h3>
+                     </div>
+                     <div class="it-breadcrumb-list-wrap">
+                        <div class="it-breadcrumb-list">
+                           <span><a href="{% url 'main:index' %}">Басты бет</a></span>
+                           <span class="dvdr">//</span>
+                           <span>{{ course.title }}</span>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+      <!-- breadcrumb-area-end -->
+
+      <!-- course-details-area-start -->
+      <div class="it-course-details-area pt-120 pb-100">
+         <div class="container">
+            <div class="row">
+               <div class="col-xl-9 col-lg-8">
+                  <div class="it-course-details-wrap">
+                     <div class="it-evn-details-thumb mb-35">
+                        {% if registration_details %}
+                        {% for detail in registration_details %}
+                           {% if detail.feedback %}
+                              <video width="800" controls>
+                                <source src="{{ detail.feedback.video_file.url }}" type="video/mp4">
+                              </video>
+                           {% else %}
+                               <p>Сізде әлі сабақ өткізілмеді</p>
+                           {% endif %}
+                        {% endfor %}
+                        {% else %}
+                            <p>Сіз бұл сабаққа жазылмағансыз.</p>
+                        {% endif %}
+                     </div>
+                     <h4 class="it-evn-details-title mb-0 pb-5">{{ course.title }}</h4>
+                     <div class="postbox__meta">
+                        <span><i class="fa-light fa-file-invoice"></i>{{course.number_of_lessons}} сабақ</span>
+                        {% if registration_details %}
+                           {% for detail in registration_details %}
+                           <span><i class="fa-light fa-clock"></i>{{ detail.registration.date }}/{{ detail.registration.time_slot }}</span>
+                           {% endfor %}
+                        {% else %}
+                            <span>На данный момент регистраций на курс нет.</span>
+                        {% endif %}
+
+                        <span><i class="fa-light fa-user"></i>{{course.author}}</span>
+                     </div>
+                     <div class="it-course-details-nav pb-60">
+                        <nav>
+                           <div class="nav nav-tab" id="nav-tab" role="tablist">
+                              <button class="nav-link" id="nav-home-tab" data-bs-toggle="tab" data-bs-target="#nav-home" type="button" role="tab" aria-controls="nav-home" aria-selected="false" tabindex="-1">Курс сипаттамасы</button>
+                              <button class="nav-link" id="nav-profile-tab" data-bs-toggle="tab" data-bs-target="#nav-profile" type="button" role="tab" aria-controls="nav-profile" aria-selected="false" tabindex="-1">Мұғалім туралы</button>
+                              <button class="nav-link active" id="nav-contact-tab" data-bs-toggle="tab" data-bs-target="#nav-contact" type="button" role="tab" aria-controls="nav-contact" aria-selected="true">Мұғалімнің пікірі</button>
+                           </div>
+                        </nav>
+                     </div>
+                     <div class="it-course-details-content">
+                        <div class="tab-content" id="nav-tabContent">
+                           <div class="tab-pane fade" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab">
+                              <div class="it-course-details-wrapper">
+                                 <div class="it-evn-details-text mb-40">
+                                    <h6 class="it-evn-details-title-sm pb-5">Курс сипаттамасы</h6>
+                                    <p>{{ course.description }}</p>
+                                 </div>
+                              </div>
+                           </div>
+                           <div class="tab-pane fade" id="nav-profile" role="tabpanel" aria-labelledby="nav-profile-tab">
+                              <div class="it-course-details-wrapper">
+                                 <div class="it-evn-details-text mb-40">
+                                    <h6 class="it-evn-details-title-sm pb-5">Мұғалім туралы</h6>
+                                    <p><b>{{course.author}}</b>
+                                    </p>
+                                    <p>{{course.about_author}}
+                                    </p>
+                                 </div>
+                              </div>
+                           </div>
+                           <div class="tab-pane fade active show" id="nav-contact" role="tabpanel" aria-labelledby="nav-contact-tab">
+                              <div class="it-course-details-wrapper">
+                                 <div class="it-evn-details-text mb-40">
+                                    <h6 class="it-evn-details-title-sm pb-5">Мұғалімнің пікірі</h6>
+                                    {% if registration_details %}
+                                       {% for detail in registration_details %}
+                                          {% if detail.feedback %}
+                                          <p>
+                                             {{ detail.feedback.notes }}
+                                          </p>
+                                          {% else %}
+                                              <p>Мұғалім пікір қалдырмаған</p>
+                                          {% endif %}
+                                       {% endfor %}
+                                       {% else %}
+                                       <p>Тегін сабаққа жазылыңыз.</p>
+                                    {% endif %}
+                                 </div>
+
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <div class="col-xl-3 col-lg-4">
+                  <div class="it-evn-sidebar-box it-course-sidebar-box">
+                     <div class="it-evn-sidebar-thumb mb-30">
+                        <img src="{{course.photo.url}}" alt="">
+                     </div>
+                     <div class="it-course-sidebar-rate-box pb-20">
+                        <div class="it-course-sidebar-rate d-flex justify-content-between align-items-center">
+                           <span>{{course.category}}</span>
+                        </div>
+                        <i>{{course.title}}</i>
+                     </div>
+                     {% if registration_details %}
+                     {% else %}
+                     <a href="{% url 'main:index' %}" class="it-btn w-100 text-center mb-20">
+                        <span>
+                           Сабаққа жазылу
+                           <svg width="17" height="14" viewBox="0 0 17 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M11 1.24023L16 7.24023L11 13.2402" stroke="currentcolor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                              <path d="M1 7.24023H16" stroke="currentcolor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
+                           </svg>
+                        </span>
+                     </a>
+                     {% endif %}
+                     <div class="it-evn-sidebar-list">
+                        {% if registration_details %}
+                        <ul>
+                           {% for detail in registration_details %}
+                           <li><span>Қолданушы </span> <span>{{ detail.registration.user.username }}</span></li>
+                           <li><span>Күні</span><span>{{ detail.registration.date }}</span></li>
+                           <li><span>Уақыты</span><span>{{ detail.registration.time_slot }}</span></li>
+                           <li><span>Телефон нөмірі</span><span>{{ detail.registration.phone_number }}</span></li>
+                              {% if detail.feedback %}
+                                  <p>Видео: <a href="{{ detail.feedback.video_link }}">{{ detail.feedback.video_link }}</a></p>
+                              {% else %}
+                                  <p>Мұғалім пікір қалдырмаған</p>
+                              {% endif %}
+                           {% endfor %}
+                           {% else %}
+                           <li><span>Сіз тегін сабаққа жазылмағансыз.</span></li>
+                        {% endif %}
+                        </ul>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </main>
+{% endblock %}
